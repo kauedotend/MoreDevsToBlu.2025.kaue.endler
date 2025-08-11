@@ -1,0 +1,469 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Hello.World.Projeto.MaosNaMassa
+{
+    internal class ExerciciosLista2
+    {
+        public static void Executar()
+        {
+            Console.WriteLine("Escolha qual será a instrução desejada: ");
+            Console.WriteLine("1 - Instrução IF");
+            Console.WriteLine("2 - Instrução Switch");
+            Console.WriteLine("3 - Instrução Array");
+            Console.WriteLine("4 - Instrução Listas");
+            Console.WriteLine("5 - Instrução For");
+            Console.WriteLine("6 - Instrução While");
+            Console.WriteLine("7 - Instrução Foreach");
+            Console.WriteLine("8 - Instrução Do-While");
+            int exercicio = int.Parse(Console.ReadLine());
+            Console.Clear();
+
+            switch (exercicio) 
+            { 
+                case 1:// IF
+
+                    Console.WriteLine("Agora escolha o número do exercício:");
+                    Console.WriteLine("1 - Número par");
+                    Console.WriteLine("2 - Norma de segurança");
+                    Console.Clear();
+                    int escolhaExercicio = int.Parse(Console.ReadLine());
+
+                    if (escolhaExercicio == 1) //Exercício 1
+                    {
+                        Console.Write("Insira um número: ");
+                        double numero = double.Parse(Console.ReadLine());
+
+                        if ((numero % 2) == 0)
+                        {
+                            Console.WriteLine("O número é par");
+
+                        }
+                        else
+                        {
+                            Console.WriteLine("O número é ímpar");
+                        }
+
+                    } else if (escolhaExercicio == 2) //Exercício 2
+                    {
+                        Console.WriteLine("Digite seu nome: ");
+                        string nome = Console.ReadLine();
+                        Console.WriteLine("Digite sua idade: ");
+                        int idade = int.Parse(Console.ReadLine());
+                        Console.Clear();
+
+                        if (idade < 18 || idade > 60)
+                        {
+                            Console.WriteLine($"Olá {nome}, infelizmente a sua entrada não será permitida por motivos de segurança!");
+                            Console.WriteLine("Você pode encontrar a saída a sua esquerda =)");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Olá {nome} Seja bem vindo(a) ao nosso estabelecimento!");
+                            Console.WriteLine("Por favor, siga pela entrada a direita =D");
+                        }
+
+                    }
+
+                        break;
+                case 2:// Switch
+
+                    Console.WriteLine("Agora escolha o número do exercício:");
+                    Console.WriteLine("1 - Dias da semana");
+                    escolhaExercicio = int.Parse(Console.ReadLine());
+                    Console.Clear();
+
+                    if (escolhaExercicio == 1) //Exercício 1
+                    {
+                        Console.WriteLine("Digite um número de 1 a 7");
+                        int num = int.Parse(Console.ReadLine());
+                        switch (num)
+                        {
+                            case 1:
+
+                                Console.WriteLine("O número inserido corresponde ao primeiro dia da semana: Domingo");
+                                break;
+
+                            case 2:
+                                Console.WriteLine("O número inserido corresponde ao segundo dia da semana: Segunda-feira");
+                                break;
+
+                            case 3:
+                                Console.WriteLine("O número inserido corresponde ao terceiro dia da semana: Terça-feira");
+                                break;
+                            case 4:
+                                Console.WriteLine("O número inserido corresponde ao quarto dia da semana: Quarta-feira");
+                                break;
+                            case 5:
+                                Console.WriteLine("O número inserido corresponde ao quinto dia da semana: Quinta-feira");
+                                break;
+                            case 6:
+                                Console.WriteLine("O número inserido corresponde ao sexto dia da semana: Sexta-feira");
+                                break;
+                            case 7:
+                                Console.WriteLine("O número inserido corresponde ao sétimo dia da semana: Domingo"); ;
+                                break;
+                            default:
+                                Console.WriteLine("O número inserido é inválido");
+                                break;
+                        }
+                    }
+
+
+                    break;
+                case 3:// Array
+
+                    Console.WriteLine("Agora escolha o número do exercício:");
+                    Console.WriteLine("1 - Soma de valores");
+                    Console.WriteLine("2 - Maior e menor números");
+                    Console.WriteLine("3 - Nomes na ordem invertida");
+                    escolhaExercicio = int.Parse(Console.ReadLine());
+                    Console.Clear();
+
+                    if (escolhaExercicio == 1) //Exercício 1
+                    {
+
+                        double[] somaNumeros = new double[5];
+
+                        Console.WriteLine("Digite 5 números:");
+                        somaNumeros[0] = double.Parse(Console.ReadLine());
+                        somaNumeros[1] = double.Parse(Console.ReadLine());
+                        somaNumeros[2] = double.Parse(Console.ReadLine());
+                        somaNumeros[3] = double.Parse(Console.ReadLine());
+                        somaNumeros[4] = double.Parse(Console.ReadLine());
+
+                        Console.WriteLine($"{somaNumeros[0] + somaNumeros[1] + somaNumeros[2] + somaNumeros[3] + somaNumeros[4]}");
+
+                    }
+                    else if (escolhaExercicio == 2) //Exercício 2
+                    {
+
+                        double[] menorMaior = new double[10];
+                        double maiorValor = -1000;
+                        double menorValor = 1000;
+
+                        Console.WriteLine("Vamos comparar 10 números!");
+                        for (int i = 0; i < (menorMaior.Length); i++)
+                        {
+                            Console.WriteLine($"Digite o {i + 1}º número:");
+                            menorMaior[i] = double.Parse(Console.ReadLine());
+                            if (menorMaior[i] > maiorValor)
+                            {
+                                maiorValor = menorMaior[i];
+                            }
+                            if (menorMaior[i] < menorValor)
+                            {
+                                menorValor = menorMaior[i];
+                            }
+                        }
+                        Console.WriteLine($"O maior valor inserido foi {maiorValor}");
+                        Console.WriteLine($"O menor valor inserido foi {menorValor}");
+
+                    }
+                    else if (escolhaExercicio == 3) //Exercício 3
+                    {
+                        string[] nomesInversos = new string[5];
+                        Console.WriteLine("Vamos armazenar alguns nomes!");
+
+                        for (int i = 0; i < nomesInversos.Length; i++) 
+                        { 
+                            Console.WriteLine($"Digite o {i+1} nome");
+                            nomesInversos[i] = Console.ReadLine();
+                        }
+                        Console.Clear();
+                        for (int i = nomesInversos.Length-1; i >= 0; i--)
+                        {
+                            Console.WriteLine(nomesInversos[i]);
+                        }
+                    } 
+
+
+                    break;
+                case 4:// Listas
+
+                    Console.WriteLine("Agora escolha o número do exercício:");
+                    Console.WriteLine("1 - Lista indeterminada de nomes");
+                    Console.WriteLine("2 - Lista de números de 1 a 100");                    
+                    escolhaExercicio = int.Parse(Console.ReadLine());
+                    Console.Clear();
+
+                  
+                    if (escolhaExercicio == 1) //Exercício 1
+                    {
+
+                        string entrada;
+                        Console.WriteLine("Vamos salvar alguns nomes em uma lista!");
+                                            
+                        List<string> nomes = new List<string>();
+                        bool continua = true;
+
+                        while (continua)
+                        {
+
+                            Console.Write("Digite um nome a ser armazenado na lista, ou OK para sair: ");
+                            entrada = Console.ReadLine();
+
+                            if (entrada.ToUpper() != "OK")
+                            {
+                                nomes.Add(entrada);
+                                continua = true;
+
+                            } else 
+                            {
+                                continua = false;
+                            }                                                                  
+                        }
+                        Console.Clear();
+                        Console.WriteLine("Segue a lista de nomes: ");
+                        foreach (string nome in nomes)
+                        {
+                            Console.WriteLine(nome);
+                        }
+
+
+                    } else if (escolhaExercicio == 2) // Exercício 2
+                    {
+                        int tentativa;
+                        int acertos = 0;
+                        var numeros = new List<int>() { 5, 15, 25, 35, 45, 55, 65, 75, 85, 95 };
+                        var numerosCorretos = new List<int>();
+
+                        Console.WriteLine("Vamos adivinhar alguns números!"); 
+                        Console.WriteLine("Você terá 3 chances para acertar o máximo de números possíveis"); 
+                        Console.WriteLine("Eles vão de 1 a 100"); 
+                        Console.WriteLine("Boa sorte! Valendo!");
+                        Console.WriteLine();
+                        Console.WriteLine();
+                        Console.WriteLine();
+                        Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+                        for (int i = 0; i < 3; i++) 
+                        {
+                            Console.WriteLine($"Digite o {i+1}º número: ");
+                            tentativa = int.Parse(Console.ReadLine());
+                            foreach (int numero in numeros)
+                            {
+                                if (tentativa == numero)
+                                {
+                                    acertos++;
+                                    numerosCorretos.Add(numero);
+                                }
+                            }
+                        }
+                        Console.Clear();
+                        Console.WriteLine("E agora vamos ao resultado:");
+                        Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");                        
+                        Console.WriteLine($"Quantidade de acertos: {acertos}! Parabéns!");
+                        Console.WriteLine($"Os números que você acertou foram: {string.Join(",", numerosCorretos)}");
+                        Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+                    }
+
+
+                    break;
+                case 5:// For
+
+                    Console.WriteLine("Agora escolha o número do exercício:");
+                    Console.WriteLine("1 - Números fatoriais");
+                    Console.WriteLine("2 - Tabuada");
+                    escolhaExercicio = int.Parse(Console.ReadLine());
+                    Console.Clear();
+                    int resultado = 1;
+
+                    if (escolhaExercicio == 1)  //Exercício 1
+                    {
+                        Console.WriteLine("Vamos calcular números fatoriais!");
+                        Console.Write("Digite um número inteiro para começar: ");
+                        int contador = int.Parse(Console.ReadLine());
+
+                        for (int i = contador; i > 0; i--)
+                        {
+
+                            resultado *= i;                            
+                        }
+                        Console.WriteLine($"O resultado da operação foi: {resultado}");
+
+                    } else if (escolhaExercicio ==2) //Exercício 2
+                    {
+                        Console.WriteLine("Vamos calcular a tabuada!");
+                        Console.Write("Digite um número inteiro que você queira saber a tabuada: ");
+                        int numeroTabuada = int.Parse(Console.ReadLine());
+                        for (int i = 1; i <= 10; i++)
+                        {
+                            Console.WriteLine($"{numeroTabuada} x {i} = {numeroTabuada * i}");
+                        }
+
+                    }
+
+                    
+                    break;
+                case 6:// While
+
+                    Console.WriteLine("Agora escolha o número do exercício:");
+                    Console.WriteLine("1 - Soma de números negativos");
+                    Console.WriteLine("2 - Contagem de números pares");
+                    escolhaExercicio = int.Parse(Console.ReadLine());
+                    Console.Clear();
+
+                    if (escolhaExercicio == 1)  //Exercício 1
+                    {
+                        Console.WriteLine("Vamos brincar de somar!");
+                        Console.WriteLine("Digite quantos números quiser, e no final eu te conto o segredo dessa soma!");
+                        double entrada = 1;
+                        double somaPositivos = 0;
+                        while (entrada > 0) 
+                        { 
+                            Console.WriteLine("Qual número você quer somar?");
+                            entrada = double.Parse(Console.ReadLine());
+                            if (entrada > 0)
+                            {
+                                somaPositivos += entrada;
+                            }
+                        }
+                        Console.WriteLine("O segredo é que somamos apenas os números positivos =D");
+                        Console.WriteLine($"A soma de todos os números positivos inseridos foi: {somaPositivos}");
+
+                    }
+                    else if (escolhaExercicio == 2) //Exercício 2
+                    {
+                        Console.WriteLine("Agora é hora de contar!");
+                        Console.WriteLine("Digite quantos números quiser, e no final eu te conto quantos números pares você inseriu!");
+                        double entrada = 3;
+                        double somaPares = 0;
+                        while (entrada != 0)
+                        {
+                            if ((entrada % 2) == 0)
+                            {
+                                somaPares++;
+                            }
+                            Console.WriteLine("Qual número você quer inserir?");
+                            entrada = double.Parse(Console.ReadLine());
+                            
+                        }
+                        Console.WriteLine($"A quantidade de números pares inseridos foi: {somaPares}");
+
+                    }
+
+                    break;
+                case 7:// Foreach
+                    Console.WriteLine("Agora escolha o número do exercício:");
+                    Console.WriteLine("1 - Lista de nomes");
+
+                    escolhaExercicio = int.Parse(Console.ReadLine());
+                    Console.Clear();
+
+                    var listaNomes = new List<string>() { "Kauê", "Thiago", "Marco", "Allan", "Cleber", };
+
+                    if (escolhaExercicio == 1)  //Exercício 1
+                    {
+
+                        foreach (string nome in listaNomes)
+                        {
+                            Console.WriteLine($"{nome}");   
+                        }
+                    }
+                        break;
+                case 8:// Do-while
+
+                    Console.WriteLine("Agora escolha o número do exercício:");
+                    Console.WriteLine("1 - Banco +Devs2Blu");
+                    escolhaExercicio = int.Parse(Console.ReadLine());
+                    Console.Clear();
+
+                    
+
+                    if (escolhaExercicio == 1)  //Exercício 1
+                    {
+
+                        int escolhaMenu;
+                        decimal saldoBanco = 0;
+                        decimal validaSaldo;
+
+                        do
+                        {
+                            Console.WriteLine("Banco +Devs2Blu, seja bem vindo!");
+                            Console.WriteLine();
+                            Console.WriteLine("1 - Consultar saldo");
+                            Console.WriteLine("2 - Realizar depósito");
+                            Console.WriteLine("3 - Realizar saque");
+                            Console.WriteLine("4 - Sair");
+                            escolhaMenu = int.Parse(Console.ReadLine());
+
+                            switch (escolhaMenu)
+                            {
+                                case 1: //Consulta saldo
+
+                                    Console.WriteLine($"O seu saldo é de: {saldoBanco}");
+                                    Console.ReadLine();
+                                    Console.Clear();   
+                                    break;
+
+                                case 2: //Realiza depósito
+                                    Console.Write("Digite o valor que você gostaria de depositar: ");
+                                    saldoBanco += decimal.Parse(Console.ReadLine());
+                                    Console.Write("Depósito realizado com sucesso!");
+                                    Console.Read();
+                                    Console.Clear();
+                                    break;
+
+                                case 3: //Realiza saque
+                                    Console.Write("Digite o valor que você gostaria de sacar: ");
+                                    validaSaldo = decimal.Parse(Console.ReadLine());
+                                    if (validaSaldo <= saldoBanco)
+                                    {
+                                        saldoBanco -= validaSaldo;
+                                        Console.Write("Saquerealizado com sucesso!");
+                                    } else
+                                    {
+                                        Console.WriteLine("Você não tem saldo suficiente para fazer esse saque");
+                                        
+                                    }
+
+                                    Console.ReadLine();
+                                    Console.Clear();
+                                    break;
+
+                                case 4: //Sair
+                                    escolhaMenu = 4;
+                                    break;
+
+                                default:
+
+                                    Console.WriteLine("Digite uma opção válida!");
+                                    Console.Clear();
+                                    break;
+                            }
+
+                        } while (escolhaMenu != 4);
+                        Console.WriteLine("Obrigado por escolher o nosso banco! Volte sempre!");
+
+                    }
+
+
+                    break;
+            }
+
+            //Instrução IF
+
+            //Exercício 1
+
+            
+
+            //Exercício 2
+
+          
+            // switch
+
+            
+
+           
+
+         
+
+        }//final da classe
+
+     }
+}
+
